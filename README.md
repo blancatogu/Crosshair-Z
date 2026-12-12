@@ -48,6 +48,9 @@ You need Windows 10/11 and a recent stable [Rust](https://rustup.rs) toolchain.
 cargo run --release -p crosshair-z
 ```
 
+Or run `build.bat` to check formatting, lint, test and build in one go; it copies the exe to
+`dist\crosshair-z.exe` (`build.bat fast` skips the checks).
+
 Checks used by CI:
 
 ```
