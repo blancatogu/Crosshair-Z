@@ -128,7 +128,7 @@ fn bold(text: &str, size: f32) -> RichText {
 
 /// Page title with a short accent bar underneath.
 pub fn heading(ui: &mut egui::Ui, text: &str) {
-    ui.label(bold(text, 26.0));
+    ui.label(bold(text, 26.0).color(Color32::WHITE));
     let (rect, _) = ui.allocate_exact_size(egui::vec2(36.0, 3.0), egui::Sense::hover());
     ui.painter().rect_filled(rect, 2, ACCENT);
     ui.add_space(4.0);
