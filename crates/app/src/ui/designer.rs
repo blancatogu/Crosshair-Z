@@ -248,7 +248,7 @@ fn properties(ui: &mut egui::Ui, u: &mut UiState, st: &mut AppState) {
         slider(ui, "Overall opacity", &mut ch.opacity, 0.0..=1.0, 0.01);
     }
     ui.horizontal(|ui| {
-        if ui.button("Save to library").clicked() {
+        if theme::primary_button(ui, "Save to library").clicked() {
             let ch = st.store.profile().crosshair.clone();
             if !st.store.saved.crosshairs.contains(&ch) {
                 st.store.saved.crosshairs.push(ch);

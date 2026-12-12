@@ -82,7 +82,7 @@ fn tab_row(ui: &mut egui::Ui, u: &mut UiState, st: &mut AppState) {
             }
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui.button("Import").clicked() {
+            if theme::primary_button(ui, "Import").clicked() {
                 u.crosshairs.import_open = !u.crosshairs.import_open;
             }
             if ui
@@ -283,26 +283,44 @@ fn card(ui: &mut egui::Ui, u: &mut UiState, st: &mut AppState, ch: &Crosshair, s
     let active = st.store.profile().crosshair == *ch;
     let (rect, resp) = ui.allocate_exact_size(Vec2::new(CARD_W, CARD_H), egui::Sense::click());
     let fill = if resp.hovered() {
-        Color32::from_rgb(42, 44, 51)
+        theme::CARD_HOVER
     } else {
         theme::CARD
     };
-    ui.painter().rect(
-        rect,
-        10,
-        fill,
-        if active {
-            egui::Stroke::new(1.5, theme::ACCENT)
-        } else {
-            egui::Stroke::NONE
-        },
-        egui::StrokeKind::Inside,
+    let border = if active {
+        egui::Stroke::new(1.5, theme::ACCENT)
+    } else if resp.hovered() {
+        egui::Stroke::new(1.0, theme::ACCENT_DIM)
+    } else {
+        egui::Stroke::new(1.0, theme::BORDER)
+    };
+    ui.painter()
+        .rect(rect, 12, fill, border, egui::StrokeKind::Inside);
+    // darker well behind the preview
+    let well = egui::Rect::from_min_size(
+        rect.left_top() + Vec2::new(8.0, 8.0),
+        Vec2::new(CARD_W - 16.0, CARD_H - 54.0),
     );
+    ui.painter()
+        .rect_filled(well, 8, Color32::from_rgb(20, 21, 25));
+    if active {
+        let badge = egui::Rect::from_min_size(
+            rect.left_top() + Vec2::new(14.0, 14.0),
+            Vec2::new(52.0, 18.0),
+        );
+        ui.painter().rect_filled(badge, 9, theme::ACCENT);
+        ui.painter().text(
+            badge.center(),
+            egui::Align2::CENTER_CENTER,
+            "IN USE",
+            egui::FontId::proportional(10.5),
+            Color32::from_rgb(8, 20, 24),
+        );
+    }
 
     // preview
     let id = u.tex.thumb(ui.ctx(), ch, 112);
-    let img_rect =
-        egui::Rect::from_center_size(rect.center() - Vec2::new(0.0, 12.0), Vec2::splat(112.0));
+    let img_rect = egui::Rect::from_center_size(well.center(), Vec2::splat(112.0));
     ui.painter().image(
         id,
         img_rect,

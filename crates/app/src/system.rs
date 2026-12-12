@@ -151,3 +151,27 @@ pub fn set_launch_on_startup(enable: bool) -> Result<(), String> {
         Err(String::from_utf8_lossy(&out.stderr).trim().to_string())
     }
 }
+
+/// Make the native title bar dark (and tint it to match the UI) on Windows 10/11.
+pub fn apply_dark_title_bar() {
+    use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWINDOWATTRIBUTE};
+    let Some(h) = main_hwnd() else {
+        return;
+    };
+    // (attribute id, value): immersive dark mode, border, caption and text colours (0x00BBGGRR).
+    for (attr, value) in [
+        (20i32, 1u32),
+        (34, 0x0039_312E),
+        (35, 0x001E_1A19),
+        (36, 0x00FF_FFFF),
+    ] {
+        unsafe {
+            let _ = DwmSetWindowAttribute(
+                h,
+                DWMWINDOWATTRIBUTE(attr),
+                &value as *const u32 as *const std::ffi::c_void,
+                std::mem::size_of::<u32>() as u32,
+            );
+        }
+    }
+}

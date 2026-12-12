@@ -75,6 +75,7 @@ fn main() -> eframe::Result {
             if let Ok(h) = cc.window_handle() {
                 if let RawWindowHandle::Win32(w) = h.as_raw() {
                     system::set_main_hwnd(w.hwnd.get());
+                    system::apply_dark_title_bar();
                 }
             }
             let tx = worker::spawn(state.clone(), cc.egui_ctx.clone());

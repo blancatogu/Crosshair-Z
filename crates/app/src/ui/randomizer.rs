@@ -30,8 +30,14 @@ pub fn show(ui: &mut egui::Ui, u: &mut UiState, st: &mut AppState) {
 
     if ui
         .add(
-            egui::Button::new(RichText::new("Roll").size(16.0).strong())
-                .min_size(Vec2::new(120.0, 36.0)),
+            egui::Button::new(
+                RichText::new("Roll")
+                    .size(16.0)
+                    .strong()
+                    .color(egui::Color32::from_rgb(8, 20, 24)),
+            )
+            .fill(theme::ACCENT)
+            .min_size(Vec2::new(120.0, 38.0)),
         )
         .clicked()
         || (u.randomizer.current.is_none() && u.randomizer.counter == 0)
