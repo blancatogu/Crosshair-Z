@@ -39,7 +39,7 @@ impl Image {
     /// Premultiplied BGRA, the layout GDI expects for a 32-bit layered window.
     pub fn to_bgra_premultiplied(&self) -> Vec<u8> {
         let mut out = self.data.clone();
-        for px in out.chunks_exact_mut(4) {
+        for px in out.as_chunks_mut::<4>().0 {
             px.swap(0, 2);
         }
         out
@@ -48,7 +48,7 @@ impl Image {
     /// Straight (non-premultiplied) RGBA, as egui textures want.
     pub fn to_straight_rgba(&self) -> Vec<u8> {
         let mut out = self.data.clone();
-        for px in out.chunks_exact_mut(4) {
+        for px in out.as_chunks_mut::<4>().0 {
             let a = px[3] as u32;
             if a != 0 && a != 255 {
                 for c in &mut px[..3] {

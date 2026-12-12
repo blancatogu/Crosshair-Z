@@ -1,5 +1,6 @@
 //! Crosshair Z core: the crosshair model, presets, share codes and a software renderer.
 
+pub mod logo;
 pub mod model;
 pub mod presets;
 pub mod random;
