@@ -3,9 +3,9 @@
 use eframe::egui::{self, Color32, CornerRadius, Margin, RichText, Stroke};
 
 pub const ACCENT: Color32 = Color32::from_rgb(40, 224, 255);
-pub const BG: Color32 = Color32::from_rgb(15, 18, 26);
-pub const PANEL: Color32 = Color32::from_rgb(21, 25, 36);
-pub const CARD: Color32 = Color32::from_rgb(28, 33, 46);
+pub const BG: Color32 = Color32::from_rgb(20, 21, 24);
+pub const PANEL: Color32 = Color32::from_rgb(27, 28, 32);
+pub const CARD: Color32 = Color32::from_rgb(34, 36, 41);
 pub const MUTED: Color32 = Color32::from_rgb(140, 150, 170);
 pub const GOOD: Color32 = Color32::from_rgb(70, 220, 130);
 
@@ -13,7 +13,7 @@ pub fn apply(ctx: &egui::Context) {
     let mut v = egui::Visuals::dark();
     v.panel_fill = BG;
     v.window_fill = PANEL;
-    v.extreme_bg_color = Color32::from_rgb(10, 12, 18);
+    v.extreme_bg_color = Color32::from_rgb(14, 15, 17);
     v.faint_bg_color = PANEL;
     v.selection.bg_fill = Color32::from_rgb(20, 110, 135);
     v.selection.stroke = Stroke::new(1.0, ACCENT);
@@ -28,10 +28,10 @@ pub fn apply(ctx: &egui::Context) {
     ] {
         w.corner_radius = r;
     }
-    v.widgets.inactive.bg_fill = Color32::from_rgb(36, 42, 58);
-    v.widgets.inactive.weak_bg_fill = Color32::from_rgb(36, 42, 58);
-    v.widgets.hovered.bg_fill = Color32::from_rgb(48, 58, 80);
-    v.widgets.hovered.weak_bg_fill = Color32::from_rgb(48, 58, 80);
+    v.widgets.inactive.bg_fill = Color32::from_rgb(42, 44, 51);
+    v.widgets.inactive.weak_bg_fill = Color32::from_rgb(42, 44, 51);
+    v.widgets.hovered.bg_fill = Color32::from_rgb(56, 59, 68);
+    v.widgets.hovered.weak_bg_fill = Color32::from_rgb(56, 59, 68);
     v.widgets.hovered.bg_stroke = Stroke::new(1.0, ACCENT);
     ctx.set_theme(egui::ThemePreference::Dark);
     ctx.set_visuals_of(egui::Theme::Dark, v);
