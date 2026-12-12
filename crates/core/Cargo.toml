@@ -1,0 +1,12 @@
+﻿[package]
+name = "crosshair-z-core"
+description = "Crosshair model, presets, share codes and software renderer for Crosshair Z"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+tiny-skia = "0.11"
